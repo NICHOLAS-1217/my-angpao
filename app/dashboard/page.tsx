@@ -1,9 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+
 import { AddAngPao } from "@/components/AddAngPao";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { AngPaoActions } from "@/components/AngPaoActions";
 
 export default async function Dashboard() {
   const supabase = await createClient()
@@ -84,6 +86,7 @@ export default async function Dashboard() {
                 <TableHead>关系 (Type)</TableHead>
                 <TableHead>备注 (Note)</TableHead>
                 <TableHead className="text-right">金额 (Amount)</TableHead>
+                <TableHead className="w-12.5"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -109,6 +112,9 @@ export default async function Dashboard() {
                     </TableCell>
                     <TableCell className="text-right font-bold text-green-300">
                       + RM {item.amount}
+                    </TableCell>
+                    <TableCell>
+                      <AngPaoActions angpao={item} />
                     </TableCell>
                   </TableRow>
                 ))
