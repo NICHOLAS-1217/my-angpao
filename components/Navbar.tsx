@@ -14,11 +14,11 @@ export default function Navbar() {
   return (
     <div className="py-10">
       <div className="flex justify-between items-center">
-        <Link href="/">
-          <h1 className="text-xl font-bonld">🧧 My AngPao</h1>
-        </Link>
-        <Profile />
-    </div>
+          <Link href="/">
+            <h1 className="text-xl font-bonld">🧧 My AngPao</h1>
+          </Link>
+          <Profile />
+      </div>
     </div>
   )
 }

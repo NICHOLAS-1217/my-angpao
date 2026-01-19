@@ -10,14 +10,21 @@ import { AngPaoActions } from "@/components/AngPaoActions";
 export default async function Dashboard() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
+
+  console.log("Current User ID:", user?.id)
+
   if (!user) {
     redirect("/login")
   }
+
+  // select all from angpaos where user_id = user.id order by descending
   const { data: angpaos } = await supabase
     .from("angpaos")
     .select("*")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
+
+  // put angpao into list and make calculations
   const list = angpaos || [];
   const totalAmount = list.reduce((sum, item) => sum + Number(item.amount), 0);
   const totalCount = list.length;
@@ -54,7 +61,7 @@ export default async function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm">
+        <Card className="border-t-4 border-t-indigo-500 shadow-sm">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-slate-500">MVP (最大包)</CardTitle>
           </CardHeader>
@@ -63,7 +70,7 @@ export default async function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm">
+        <Card className="border-t-4 border-t-white shadow-sm">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-slate-500">平均 (Avg)</CardTitle>
           </CardHeader>

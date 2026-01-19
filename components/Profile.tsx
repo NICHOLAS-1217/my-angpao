@@ -13,7 +13,6 @@ import { SignOutButton } from "./SignOutButton";
 export default function Profile() {
   const { user, loading } = useUser()
 
-  // loading
   if (loading) {
     return (
       <Card className="w-full max-w-md bg-slate-900 border-slate-800 shadow-md">
@@ -28,7 +27,7 @@ export default function Profile() {
   // not logged in
   if (!user) {
     return (
-      <Card className="w-50 max-w-md bg-slate-900 border-slate-800 shadow-md">
+      // <Card className="w-50 max-w-md bg-slate-900 border-slate-800 shadow-md">
         <CardContent className="px-3">
           <Link href='/auth' className="w-full">
             <Button className="w-full bg-red-600 hover:bg-red-700 text-white gap-2 font-bold shadow-red-900/20 shadow-lg">
@@ -37,7 +36,7 @@ export default function Profile() {
             </Button>
           </Link>
         </CardContent>
-      </Card>
+      // </Card>
     )
   }
 

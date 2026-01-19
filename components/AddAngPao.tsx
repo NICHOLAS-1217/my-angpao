@@ -33,6 +33,8 @@ export function AddAngPao() {
     
     const { data: { user } } = await supabase.auth.getUser()
 
+    console.log("Current User ID:", user?.id)
+
     if (!user) {
       alert("login session expired")
       setLoading(false)

@@ -12,7 +12,7 @@ export default async function LandingPage() {
     <div className="flex flex-col min-h-screen bg-slate-950 text-slate-100">
       <main className="flex-1">
 
-        <section className="w-full py-20 md:py-32 lg:py-40 bg-linear-to-b from-red-900 to-slate-950 border-b border-slate-800">
+        <section className="w-full py-20 md:py-32 lg:py-40 bg-linear-to-b from-red-900 to-slate-950 border-slate-800">
           <div className="container px-4 md:px-6 mx-auto text-center">
             <div className="flex flex-col items-center space-y-6">
 
@@ -30,7 +30,7 @@ export default async function LandingPage() {
                 The simplest way to track your red envelopes. Record in seconds, visualize your wealth, and find out who the most generous relative is.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 min-w-50 pt-4">
-                <Link href={user ? "/dashboard" : "/auth/sign-up"}>
+                <Link href={user ? "/dashboard" : "/auth"}>
        
                   <Button size="lg" className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white text-lg px-8 h-12 shadow-lg shadow-red-900/50">
                     {user ? "View My AngPaos" : "Start Tracking Free"} 
@@ -42,7 +42,6 @@ export default async function LandingPage() {
             </div>
           </div>
         </section>
-
 
         <section className="w-full py-12 md:py-24 lg:py-32 bg-slate-950">
           <div className="container px-4 md:px-6 mx-auto">
@@ -68,7 +67,6 @@ export default async function LandingPage() {
                 </p>
               </div>
 
-
               <div className="flex flex-col items-center text-center space-y-4 p-6 rounded-2xl border border-slate-800 shadow-sm hover:shadow-md hover:shadow-blue-900/20 transition-all bg-slate-900/50">
                 <div className="p-4 bg-blue-900/30 rounded-full text-blue-500">
                   <ShieldCheck className="h-8 w-8" />
@@ -82,7 +80,7 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section className="w-full py-12 bg-slate-900 border-t border-slate-800">
+        <section className="w-full py-12 bg-slate-900 border-slate-800">
           <div className="container px-4 text-center">
             <div className="max-w-2xl mx-auto space-y-4">
               <Sparkles className="h-8 w-8 text-yellow-500 mx-auto" />
@@ -95,7 +93,7 @@ export default async function LandingPage() {
         </section>
       </main>
 
-      <footer className="w-full py-6 bg-slate-950 border-t border-slate-800">
+      <footer className="w-full py-6 bg-slate-950 border-slate-800">
         <div className="container px-4 md:px-6 mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-500">
           <p>© 2026 My Angpao. Gong Xi Fa Cai!</p>
           <div className="flex gap-4">
