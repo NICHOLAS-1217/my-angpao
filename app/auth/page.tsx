@@ -11,7 +11,7 @@ export default function page() {
     supabase.auth.signInWithOAuth({
       provider, 
       options: {
-        redirectTo: "http://localhost:3000/auth/callback",
+        redirectTo: "${origin}/auth/callback?next=/dashboard",
       }
     })
   }
