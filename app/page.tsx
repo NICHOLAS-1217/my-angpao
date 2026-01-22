@@ -17,7 +17,7 @@ export default async function LandingPage() {
             <div className="flex flex-col items-center space-y-6">
 
               <div className="inline-block rounded-full bg-red-900/30 px-3 py-1 text-sm font-semibold text-red-400 mb-4 animate-bounce border border-red-900/50">
-                🐍 Essential for Year of the Snake 2026
+                🦄 Essential for Year of the Horse 2026
               </div>
 
               <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-white max-w-4xl">
